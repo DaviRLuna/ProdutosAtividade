@@ -1,0 +1,18 @@
+:root {
+  --bs-success: #de3838;
+  --bs-success-rgb: 255, 255, 255; 
+}
+
+
+
+
+#borda{
+    border-bottom: solid 10px green;
+    
+}
+
+body{
+    background-color: rgb(245, 240, 235);
+}
+
+section{}
