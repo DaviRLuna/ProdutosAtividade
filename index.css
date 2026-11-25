@@ -1,6 +1,7 @@
 :root {
   --bs-success: #de3838;
   --bs-success-rgb: 255, 255, 255; 
+
 }
 
 
@@ -15,4 +16,64 @@ body{
     background-color: rgb(245, 240, 235);
 }
 
-section{}
+h1 {
+    font-family: "Archivo Black", sans-serif;
+    font-size: clamp(1.8rem, 4vw, 3.5rem);
+    text-align: center;
+}
+
+.pesquisa {
+    max-width: 350px;
+    min-width: 0;
+}
+
+.pesquisa input {
+    width: 100%;
+}
+
+.filtros {
+    flex: 1;
+}
+
+.imagem-logo {
+    width: 200px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+@media (max-width: 576px) {
+
+    h1 {
+        font-size: clamp(1.6rem, 8vw, 2.5rem);
+    }
+
+    .pesquisa {
+        max-width: 100%;
+    }
+
+    .filtros {
+        width: 100%;
+    }
+
+    .filtros button {
+        flex: 1 1 40%;
+    }
+
+    .imagem-logo {
+        width: 130px;
+    }
+
+}
+
+@media (min-width: 577px) and (max-width: 991px) {
+
+    .pesquisa {
+        max-width: 500px;
+    }
+
+    .imagem-logo {
+        width: 160px;
+    }
+
+}
