@@ -1,79 +1,47 @@
-:root {
-  --bs-success: #de3838;
-  --bs-success-rgb: 255, 255, 255; 
 
+#borda {
+    border-bottom: 3px solid #198754;
 }
 
-
-
-
-#borda{
-    border-bottom: solid 10px green;
-    
-}
-
-body{
-    background-color: rgb(245, 240, 235);
-}
-
-h1 {
+.navbar-brand h1 {
     font-family: "Archivo Black", sans-serif;
-    font-size: clamp(1.8rem, 4vw, 3.5rem);
-    text-align: center;
-}
-
-.pesquisa {
-    max-width: 350px;
-    min-width: 0;
-}
-
-.pesquisa input {
-    width: 100%;
-}
-
-.filtros {
-    flex: 1;
+    font-size: 1.8rem;
 }
 
 .imagem-logo {
-    width: 200px;
-    max-width: 100%;
-    height: auto;
+    width: 65px;
+    height: 65px;
     object-fit: contain;
 }
 
-@media (max-width: 576px) {
+.pesquisa {
+    min-width: 200px;
+}
 
-    h1 {
-        font-size: clamp(1.6rem, 8vw, 2.5rem);
+.pesquisa label {
+    color: white;
+}
+
+@media (max-width: 991px) {
+
+    .navbar-brand h1 {
+        font-size: 1.3rem;
     }
 
-    .pesquisa {
-        max-width: 100%;
+    .navbar-collapse {
+        padding-top: 15px;
     }
 
     .filtros {
-        width: 100%;
+        justify-content: flex-start !important;
     }
 
     .filtros button {
-        flex: 1 1 40%;
+        flex-grow: 1;
     }
-
-    .imagem-logo {
-        width: 130px;
-    }
-
-}
-
-@media (min-width: 577px) and (max-width: 991px) {
 
     .pesquisa {
-        max-width: 500px;
-    }
-
-    .imagem-logo {
-        width: 160px;
+        width: 100%;
     }
 
 }
