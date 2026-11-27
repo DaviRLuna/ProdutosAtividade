@@ -217,9 +217,11 @@ const catalagoProdutos = [
                 img.src = produtos.imagem;
                 Caixa.classList.add('caixa');
                 Caixa.appendChild(img);
+               
                 Caixa.appendChild(Titulo);
                 Caixa.appendChild(Produto);
                 Caixa.appendChild(comprar);
+                Caixa.classList.add("card")
                 sectionCards.appendChild(Caixa);
             })
         }
