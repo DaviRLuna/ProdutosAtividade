@@ -98,85 +98,84 @@ const catalagoProdutos = [
         preco: 'R$69,90'
     }
 ];
-        const sectionCards = document.getElementById('container');
-        const inputPesquisa = document.getElementById('texto');
+const sectionCards = document.getElementById('container');
+const inputPesquisa = document.getElementById('texto');
 
-        function criarProduto(produtos) {
-            sectionCards.innerHTML = '';
+function criarProduto(produtos) {
+    sectionCards.innerHTML = '';
 
-            produtos.forEach(produtos => {
-                const Caixa = document.createElement('article');
-                const col = document.createElement('div');
-                const Caixa_body = document.createElement('div');
-                const Produto = document.createElement('p');
-                const Titulo = document.createElement('h2');
-                const img = document.createElement('img');
-                const comprar = document.createElement('button');
+        produtos.forEach(produtos => {
+            const Caixa = document.createElement('article');
+            const col = document.createElement('div');
+            const Caixa_body = document.createElement('div');
+            const Produto = document.createElement('p');
+            const Titulo = document.createElement('h2');
+            const img = document.createElement('img');
+            const comprar = document.createElement('button');
 
-                Titulo.textContent = produtos.produto
-                Produto.innerHTML = `<br> ${produtos.descricao} <br> ${produtos.tipo} <br> ${produtos.data} <br>`;
-                comprar.textContent = produtos.preco;
+            Titulo.textContent = produtos.produto
+            Produto.innerHTML = `<br> ${produtos.descricao} <br> ${produtos.tipo} <br> ${produtos.data} <br>`;
+            comprar.textContent = produtos.preco;
+            img.src = produtos.imagem;
 
-                
-                img.src = produtos.imagem;
-
-                col.classList.add("col");
-                Caixa_body.classList.add("card-body", "d-flex", "flex-column");
-                comprar.classList.add("btn", "btn-danger", "mt-auto");
-                Caixa.classList.add("card", "h-100");
+            col.classList.add("col");
+            Caixa_body.classList.add("card-body", "d-flex", "flex-column");
+            comprar.classList.add("btn", "btn-danger", "mt-auto");
+            Caixa.classList.add("card", "h-100");
                
-                Caixa_body.appendChild(Titulo);
-                Caixa_body.appendChild(Produto);
-                Caixa_body.appendChild(comprar);
-                Caixa.appendChild(Caixa_body)
-                Caixa.appendChild(img);
-                col.appendChild(Caixa)
-                sectionCards.appendChild(col);
-            })
-        }
-        function pesquisar() {
-            const produtoDesejado = texto.value.trim();
+            Caixa_body.appendChild(Titulo);
+            Caixa_body.appendChild(Produto);
+            Caixa_body.appendChild(comprar);
+            Caixa.appendChild(Caixa_body)
+            Caixa.appendChild(img);
+            col.appendChild(Caixa)
+            sectionCards.appendChild(col);
+        })
+}
+function pesquisar() {
+    const produtoDesejado = texto.value.trim();
 
-            const produtosCorrespondentes = catalagoProdutos.filter((produto) => {
-                 return produto.produto.toLowerCase().includes(produtoDesejado.toLowerCase()) ||
-                        produto.descricao.toLowerCase().includes(produtoDesejado.toLowerCase()) ||
-                        produto.tipo.toLowerCase().includes(produtoDesejado.toLowerCase())
+    const produtosCorrespondentes = catalagoProdutos.filter((produto) => {
+        return produto.produto.toLowerCase().includes(produtoDesejado.toLowerCase()) ||
+        produto.descricao.toLowerCase().includes(produtoDesejado.toLowerCase()) ||
+        produto.tipo.toLowerCase().includes(produtoDesejado.toLowerCase())
 
-            })
+    })
 
-            if (produtosCorrespondentes.length == 0) {
-                sectionCards.innerHTML = '';
+    if (produtosCorrespondentes.length == 0) {
+        sectionCards.innerHTML = '';
 
-                const mensagem = document.createElement('P');
-                let caixa = document.createElement('div')
-                mensagem.textContent = 'Não há esse produto';
+        const mensagem = document.createElement('P');
+        let caixa = document.createElement('div')
+        mensagem.textContent = 'Não há esse produto';
 
-                caixa.classList.add('caixaNaoEncontrada');
-                caixa.appendChild(mensagem)
-                sectionCards.classList.add('containerCentralizado');
-                sectionCards.appendChild(caixa);
-                return;
-            } else {
-                criarProduto(produtosCorrespondentes);
-                sectionCards.classList.remove('containerCentralizado');
-            }
-        }
+        caixa.classList.add('caixaNaoEncontrada');
+        caixa.appendChild(mensagem)
+        sectionCards.classList.add('containerCentralizado');
+        sectionCards.appendChild(caixa);
+        return;
+    } 
+    else {
+        criarProduto(produtosCorrespondentes);
+        sectionCards.classList.remove('containerCentralizado');
+    }
+}
 
-        function pegarData(produto) {
-            const [dia, mes, ano] = produto.data.split('/');
-            return new Date(ano, mes - 1, dia);
-        }
-        function verificarData(ordem) {
-           const copia = [...catalagoProdutos];
+function pegarData(produto) {
+    const [dia, mes, ano] = produto.data.split('/');
+    return new Date(ano, mes - 1, dia);
+}
+function verificarData(ordem) {
+    const copia = [...catalagoProdutos];
 
-           copia.sort(function (a, b) {
-             const dataA = pegarData(a);
-             const dataB = pegarData(b);
+    copia.sort(function (a, b) {
+        const dataA = pegarData(a);
+        const dataB = pegarData(b);
 
-             if (ordem == 'recentes') {
+        if (ordem == 'recentes') {
             return dataB - dataA;
         }
-            if (ordem == 'antigos') {
+        if (ordem == 'antigos') {
             return dataA - dataB;
         }
     });
@@ -209,16 +208,16 @@ function verificarPreco(ordem) {
     sectionCards.classList.remove('containerCentralizado');
 }
 
-        inputPesquisa.addEventListener('input', pesquisar);
-        criarProduto(catalagoProdutos);
+inputPesquisa.addEventListener('input', pesquisar);
+criarProduto(catalagoProdutos);
 
 
 
-const som = new Audio("Assets/Sounds/iedurodrigues-duck-quack-112941.mp3");
+const som = new Audio("assets/Sounds/iedurodrigues-duck-quack-112941.mp3");
 const botoes = document.querySelectorAll(".btn-danger")
 
 botoes.forEach((botao) => {
     botao.addEventListener("click", () => {
-som.play()
-  })
+        som.play()
+    })
 })
