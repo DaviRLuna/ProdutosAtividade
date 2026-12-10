@@ -122,7 +122,7 @@ const catalagoProdutos = [
 
                 col.classList.add("col");
                 Caixa_body.classList.add("card-body", "d-flex", "flex-column");
-                comprar.classList.add("btn", "btn-danger", "mt-auto")
+                comprar.classList.add("btn", "btn-danger", "mt-auto");
                 Caixa.classList.add("card", "h-100");
                
                 Caixa_body.appendChild(Titulo);
@@ -211,3 +211,14 @@ function verificarPreco(ordem) {
 
         inputPesquisa.addEventListener('input', pesquisar);
         criarProduto(catalagoProdutos);
+
+
+
+const som = new Audio("Assets/Sounds/iedurodrigues-duck-quack-112941.mp3");
+const botoes = document.querySelectorAll(".btn-danger")
+
+botoes.forEach((botao) => {
+    botao.addEventListener("click", () => {
+som.play()
+  })
+})
